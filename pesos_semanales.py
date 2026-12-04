@@ -12,7 +12,7 @@ while True:
         print("Por favor, ingrese un número válido para la altura.")
 
 #Primero los pesos que fueron asignados
-pesos = [70.5, 70.1, 69.8, 69.9, 69.4, 69.6, 70.5]
+pesos = [70.5, 70.1, 69.8, 69.9, 69.4, 69.6, 69.2]
 
 #Calcular el IMC (Índice de Masa Corporal)
 promedio_peso = sum(pesos) / len(pesos)
@@ -49,3 +49,4 @@ elif cambio_peso < 0:
     print(f"\n{name}, bajaste {abs(cambio_peso):.2f} kg esta semana")
 else:
     print(f"\n{name}, no hubo cambio de peso esta semana")
+
