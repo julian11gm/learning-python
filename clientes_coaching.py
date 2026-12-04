@@ -5,25 +5,34 @@ clientes = {"Ana": 62.0,
 
 
 
-#while True:
-    #try:
-    # clientes.update(input("Ingrese el nombre del cliente y su peso separados por dos puntos (ejemplo: Juan: 75.5): ").split(":"))
-   # except ValueError:
-    #    print("Por favor, ingrese un número válido para el peso.")
+#Agregar un cliente nuevo: pide el nombre y el peso, y valida que el peso sea un número.
+while True:
+    try:
+        nombre = input("Ingrese el nombre del cliente: ").title()
+        peso = float(input("Ingrese el peso del cliente: "))
+        clientes[nombre] = peso
+        break
+    except ValueError:
+        print("Por favor, ingrese un número válido para el peso.")
 
-#Busqueda de clientes
+#Busqueda de clientes y lo guardamos en una variable para mostrar si el cliente existe o no y usammos el title()
 
-if clientes.get(input("Ingrese el nombre del cliente que desea buscar: ")) is not None:
+nombre_buscar = input("Ingrese el nombre del cliente que desea buscar: ").title()
+if clientes.get(nombre_buscar) is not None:
     print("Cliente encontrado.")
+    cliente_peso = clientes[nombre_buscar]
+    print(f"El peso de {nombre_buscar} es: {cliente_peso}")
 else:
     print("Cliente no encontrado.")
     
+    
 #eliminacion de clientes
-if clientes.pop(input("Ingrese el nombre del cliente que desea eliminar: ")) is not None:
+nombre_eliminar = input("Ingrese el nombre del cliente que desea eliminar: ").title()
+if clientes.pop(nombre_eliminar, None) is not None:
     print("Cliente eliminado.")
 else:
     print("Cliente no existe.")
-
+    
 #Mostramos los clientes del diccionario y sus pesos
-for key, value in clientes.items():
-    print(f"Cliente: {key}, Peso: {value} kg")
+for nombre, peso in clientes.items():
+    print(f"Cliente: {nombre}, Peso: {peso} kg")
