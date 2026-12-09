@@ -15,6 +15,8 @@ def pedir_numero(mensaje):
             print("Por favor ingrese un número válido.")
 
 def calcular_imc(peso, estatura):
+    if peso <= 0 or estatura <= 0:
+        raise ValueError("El peso y la estatura deben ser mayores a 0.")
     imc = peso / (estatura ** 2)
     return imc
 
@@ -31,7 +33,11 @@ def imc_category(imc):
 nombre = name_input()
 peso = pedir_numero("Ingrese su peso en kg: ")
 estatura = pedir_numero("Ingrese su estatura en metros: ")
-imc = calcular_imc(peso, estatura)
-categoria = imc_category(imc)
-print(f"{nombre}, tu IMC es: {imc:.1f}")
-print(f"{nombre}, tu categoría de IMC es: {categoria}")
+
+try:
+    imc = calcular_imc(peso, estatura)
+    categoria = imc_category(imc)
+    print(f"{nombre}, tu IMC es: {imc:.1f}")
+    print(f"{nombre}, tu categoría de IMC es: {categoria}")
+except ValueError as e:
+    print(e)
