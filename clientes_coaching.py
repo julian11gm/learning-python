@@ -48,3 +48,4 @@ else:
 # Mostramos los clientes del diccionario y sus pesos
 for nombre, peso in clientes.items():
     print(f"Cliente: {nombre}, Peso: {peso} kg")
+    
