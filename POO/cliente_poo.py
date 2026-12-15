@@ -33,6 +33,10 @@ class Cliente:
 
     def __str__(self):
         return f"{self.nombre} - peso actual: {self.peso} kg"
+    
+    def tarifa(self):
+        return 80000
+   
 
 
 # 1. Pruebas normales
